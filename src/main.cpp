@@ -14,18 +14,15 @@ int main(int argc, char **argv)
     format.setProfile(QSurfaceFormat::CoreProfile);
     QSurfaceFormat::setDefaultFormat(format);
 
-    QScopWidget widget;
-    widget.setWindowTitle("Scop");
-    widget.resize(720, 500);
-    widget.show();
-
     try
     {
-        Matrix4 matrix;
-        std::cout << matrix << std::endl;
+        QScopWidget widget;
+        widget.setWindowTitle("Scop");
+        widget.resize(720, 500);
+        widget.show();
+        return app.exec();
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;
         return 1;
     }
-    return app.exec();
 }
