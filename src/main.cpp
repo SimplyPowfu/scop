@@ -5,6 +5,8 @@
 
 int main(int argc, char **argv)
 {
+    if (argc != 2)
+        return 1;
     QApplication app(argc, argv);
 
     QSurfaceFormat format;
@@ -16,10 +18,11 @@ int main(int argc, char **argv)
 
     try
     {
-        QScopWidget widget;
+        QScopWidget widget(nullptr, argv[1]);
         widget.setWindowTitle("Scop");
         widget.resize(720, 500);
         widget.show();
+        std::cout << "\nPress E to See/Hide controls" << std::endl;
         return app.exec();
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;

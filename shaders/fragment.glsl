@@ -1,8 +1,15 @@
 #version 330 core
 
-out vec4 FragColor;
+in vec3 FragColor;
+in vec2 TexCoord;
+out vec4 OutColor;
+
+uniform sampler2D u_Texture;
+uniform float u_TextureMix;
 
 void main()
 {
-    FragColor = vec4(1.0, 0.5, 0.2, 1.0);
+    vec4 texColor = texture(u_Texture, TexCoord);
+    vec3 finalRgb = mix(FragColor, texColor.rgb, u_TextureMix);
+    OutColor = vec4(finalRgb, 1.0);
 }
