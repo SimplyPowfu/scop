@@ -6,15 +6,18 @@
 int main(int argc, char **argv)
 {
     if (argc != 2)
+    {
+        std::cout << "Invalid Paramenter: [./scop <.obj>]";
         return 1;
-    QApplication app(argc, argv);
-
+    }
+    
     QSurfaceFormat format;
     format.setDepthBufferSize(24);
     format.setStencilBufferSize(8);
     format.setVersion(4, 6);
     format.setProfile(QSurfaceFormat::CoreProfile);
     QSurfaceFormat::setDefaultFormat(format);
+    QApplication app(argc, argv);
 
     try
     {
