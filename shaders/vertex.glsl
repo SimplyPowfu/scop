@@ -6,7 +6,7 @@ layout(location = 2) in vec2 aTexCoord;
 
 uniform mat4 u_MVP;
 
-out vec3 FragColor;
+flat out vec3 FragColor;
 out vec2 TexCoord;
 
 void main()

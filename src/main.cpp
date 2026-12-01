@@ -25,6 +25,8 @@ int main(int argc, char **argv)
         widget.setWindowTitle("Scop");
         widget.resize(720, 500);
         widget.show();
+        if (!widget.context() || !widget.context()->isValid())
+            throw std::runtime_error("Failed to create OpenGL context");
         std::cout << "\nPress E to See/Hide controls" << std::endl;
         return app.exec();
     } catch (const std::exception &e) {

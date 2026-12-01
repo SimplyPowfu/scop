@@ -53,8 +53,8 @@ void Mesh::addV(std::string vertex)
 	Vertex v;
 	v.position = {x, y, z};
 	v.normal = {0.0f, 0.0f, 1.0f};
-    v.texCoords = {0.0f, 0.0f};
-	float gray = 0.3f + 0.2f * ((_vertices.size() % 10) / 10.0f);
+  v.texCoords = {0.0f, 0.0f};
+	float gray = 0.0f + 0.5f * ((_vertices.size() % 10) / 10.0f);
 	v.color = {gray, gray, gray};
 	_vertices.push_back(v);
 }

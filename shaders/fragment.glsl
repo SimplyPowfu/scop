@@ -1,6 +1,6 @@
 #version 330 core
 
-in vec3 FragColor;
+flat in vec3 FragColor;
 in vec2 TexCoord;
 out vec4 OutColor;
 

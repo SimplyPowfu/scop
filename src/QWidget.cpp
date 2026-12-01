@@ -25,8 +25,13 @@ void QScopWidget::loadTexture(const QString &imagePath)
 		throw std::invalid_argument("Attenzione: impossibile caricare la texture" + imagePath.toStdString());
 
     // Convert RGBA a 32 bit compatibile con OpenGL
-    QImage glImg = img.convertToFormat(QImage::Format_RGBA8888).mirrored(false, true);
+    if (img.isNull())
+        throw std::invalid_argument("Immagine di input non valida");
 
+    QImage glImg = img.convertToFormat(QImage::Format_RGBA8888).mirrored(false, true);
+    
+    if (glImg.isNull())
+        throw std::runtime_error("Errore: impossibile convertire l'immagine in RGBA8888");
     glGenTextures(1, &_texture);
     glBindTexture(GL_TEXTURE_2D, _texture);
 
